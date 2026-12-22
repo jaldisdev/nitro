@@ -9,6 +9,8 @@ pre-1.0 caveat that minor versions may still break things.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-22
+
 ### Changed
 
 - An assignment to the `settings` proxy is kept on the proxy, where it shadows
