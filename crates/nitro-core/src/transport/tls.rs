@@ -144,7 +144,7 @@ impl TlsMaterial {
         &self,
         versions: &[&'static rustls::SupportedProtocolVersion],
     ) -> Result<RustlsConfig, TlsError> {
-        let provider = Arc::new(rustls::crypto::ring::default_provider());
+        let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
         let builder = RustlsConfig::builder_with_provider(provider.clone())
             .with_protocol_versions(versions)?;
 
@@ -231,7 +231,7 @@ pub fn load_certified_key(
 ) -> Result<CertifiedKey, TlsError> {
     let certificates = load_certificates(certificate)?;
     let key = load_private_key(private_key)?;
-    let signing_key = rustls::crypto::ring::sign::any_supported_type(&key)
+    let signing_key = rustls::crypto::aws_lc_rs::sign::any_supported_type(&key)
         .map_err(|error| TlsError::KeyMismatch(error.to_string()))?;
 
     let certified_key = CertifiedKey::new(certificates, signing_key);

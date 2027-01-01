@@ -25,4 +25,4 @@ socket2.workspace = true
 
 [dev-dependencies]
 reqwest.workspace = true
-rustls = { workspace = true, features = ["aws_lc_rs"] }
+rustls.workspace = true

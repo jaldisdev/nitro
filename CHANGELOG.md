@@ -9,6 +9,12 @@ pre-1.0 caveat that minor versions may still break things.
 
 ## [Unreleased]
 
+### Changed
+
+- TLS, on TCP and QUIC alike, uses the aws-lc-rs crypto provider instead of
+  ring, so clients that offer it negotiate the post-quantum hybrid key exchange
+  X25519MLKEM768. rustls has deprecated its ring provider for lacking one.
+
 ## [0.4.0] - 2026-12-22
 
 ### Changed
