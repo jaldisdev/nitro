@@ -293,18 +293,20 @@ impl SessionHandle {
 
     /// Accept a bidirectional stream the client opened.
     pub async fn accept_stream(&self) -> Result<Option<IncomingStream>, WebTransportError> {
-        match self.session.accept_bi().await.map_err(transport)? {
-            Some(AcceptedBi::BidiStream(_id, stream)) => {
+        let Some(resolver) = self.session.accept_bi().await.map_err(transport)? else {
+            return Ok(None);
+        };
+        match resolver.resolve().await.map_err(transport)? {
+            AcceptedBi::BidiStream(_id, stream) => {
                 let (send, receive) = stream.split();
                 Ok(Some(IncomingStream::Bidirectional {
                     send: Box::new(SendHalf { inner: send }),
                     receive: Box::new(ReceiveHalf { inner: receive }),
                 }))
             }
-            Some(AcceptedBi::Request(..)) => Err(WebTransportError::Transport(
+            AcceptedBi::Request(..) => Err(WebTransportError::Transport(
                 "an HTTP request arrived on a WebTransport connection".to_owned(),
             )),
-            None => Ok(None),
         }
     }
 
